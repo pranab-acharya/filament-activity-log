@@ -3,9 +3,8 @@
 namespace Noxo\FilamentActivityLog\Extensions;
 
 use Closure;
-use Filament\Actions as PageActions;
+use Filament\Actions;
 use Filament\Resources\RelationManagers\RelationManager;
-use Filament\Tables\Actions as TableActions;
 use Filament\Tables\Columns;
 
 class LogActions
@@ -16,31 +15,29 @@ class LogActions
     use Concerns\HasRestored;
     use Concerns\HasUpdated;
 
+    /**
+     * In Filament 4 the table and page actions are the same classes, so each
+     * action is registered once and handles both contexts.
+     *
+     * @var array<class-string, string>
+     */
     public array $targets = [
-        // * ----------- Table Actions -----------
-        // TableActions\AssociateAction::class => 'associate',
-        TableActions\AttachAction::class => 'attach',
-        TableActions\CreateAction::class => 'create',
-        TableActions\DeleteAction::class => 'delete',
-        TableActions\DeleteBulkAction::class => 'deleteBulk',
-        TableActions\DetachAction::class => 'detach',
-        TableActions\DetachBulkAction::class => 'detachBulk',
-        // TableActions\DissociateAction::class => 'dissociate',
-        // TableActions\DissociateBulkAction::class => 'dissociateBulk',
-        TableActions\EditAction::class => 'edit',
-        TableActions\ForceDeleteAction::class => 'delete',
-        TableActions\ForceDeleteBulkAction::class => 'deleteBulk',
-        TableActions\ReplicateAction::class => 'create',
-        TableActions\RestoreAction::class => 'restore',
-        TableActions\RestoreBulkAction::class => 'restoreBulk',
-
-        // * ----------- Page Actions -----------
-        PageActions\CreateAction::class => 'create',
-        PageActions\DeleteAction::class => 'delete',
-        PageActions\EditAction::class => 'edit',
-        PageActions\ForceDeleteAction::class => 'delete',
-        PageActions\ReplicateAction::class => 'create',
-        PageActions\RestoreAction::class => 'restore',
+        // * ----------- Actions -----------
+        // Actions\AssociateAction::class => 'associate',
+        Actions\AttachAction::class => 'attach',
+        Actions\CreateAction::class => 'create',
+        Actions\DeleteAction::class => 'delete',
+        Actions\DeleteBulkAction::class => 'deleteBulk',
+        Actions\DetachAction::class => 'detach',
+        Actions\DetachBulkAction::class => 'detachBulk',
+        // Actions\DissociateAction::class => 'dissociate',
+        // Actions\DissociateBulkAction::class => 'dissociateBulk',
+        Actions\EditAction::class => 'edit',
+        Actions\ForceDeleteAction::class => 'delete',
+        Actions\ForceDeleteBulkAction::class => 'deleteBulk',
+        Actions\ReplicateAction::class => 'create',
+        Actions\RestoreAction::class => 'restore',
+        Actions\RestoreBulkAction::class => 'restoreBulk',
 
         // * ----------- Editable Columns -----------
         Columns\CheckboxColumn::class => 'editableColumn',
@@ -73,7 +70,7 @@ class LogActions
     public function detachBulk($action): void
     {
         $action->after(function ($livewire, $records): void {
-            $records->map(fn ($record) => $this->logDetach($livewire, $record));
+            $records->each(fn ($record) => $this->logDetach($livewire, $record));
         });
     }
 
@@ -114,8 +111,8 @@ class LogActions
     {
         $action->before(function ($livewire, $records): void {
             $livewire instanceof RelationManager
-                ? $records->map(fn ($record) => $this->logManagerDeleted($livewire, $record))
-                : $records->map(fn ($record) => $this->logRecordDeleted($record));
+                ? $records->each(fn ($record) => $this->logManagerDeleted($livewire, $record))
+                : $records->each(fn ($record) => $this->logRecordDeleted($record));
         });
     }
 
@@ -147,8 +144,8 @@ class LogActions
     {
         $action->after(function ($livewire, $records): void {
             $livewire instanceof RelationManager
-                ? $records->map(fn ($record) => $this->logManagerRestored($livewire, $record))
-                : $records->map(fn ($record) => $this->logRecordRestored($record));
+                ? $records->each(fn ($record) => $this->logManagerRestored($livewire, $record))
+                : $records->each(fn ($record) => $this->logRecordRestored($record));
         });
     }
 }
