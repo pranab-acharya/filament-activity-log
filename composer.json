@@ -26,14 +26,19 @@
         }
     ],
     "require": {
-        "php": "^8.0",
-        "filament/filament": "^3.0.95",
-        "spatie/laravel-activitylog": "^4.7",
+        "php": "^8.2",
+        "filament/filament": "^4.0",
+        "spatie/laravel-activitylog": "^4.12",
+        "spatie/laravel-package-tools": "^1.15",
         "dragon-code/support": "^6.3",
-        "malzariey/filament-daterangepicker-filter": "^3.0"
+        "malzariey/filament-daterangepicker-filter": "^4.0"
     },
     "require-dev": {
-        "laravel/pint": "^1.0"
+        "laravel/pint": "^1.0",
+        "orchestra/testbench": "^9.0|^10.0|^11.0",
+        "pestphp/pest": "^3.0|^4.0",
+        "pestphp/pest-plugin-laravel": "^3.0|^4.0",
+        "pestphp/pest-plugin-livewire": "^3.0|^4.0"
     },
     "autoload": {
         "psr-4": {
@@ -41,7 +46,8 @@
         }
     },
     "scripts": {
-        "pint": "vendor/bin/pint"
+        "pint": "vendor/bin/pint",
+        "test": "vendor/bin/pest"
     },
     "extra": {
         "laravel": {
@@ -51,5 +57,16 @@
         }
     },
     "minimum-stability": "dev",
-    "prefer-stable": true
+    "prefer-stable": true,
+    "autoload-dev": {
+        "psr-4": {
+            "Noxo\\FilamentActivityLog\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    }
 }
