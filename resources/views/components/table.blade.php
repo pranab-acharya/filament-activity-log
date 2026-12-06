@@ -1,38 +1,41 @@
 @if (!empty($value))
     @php
-        $fields = $field->table->getFields();
+        $tableFields = $field->table->getFields();
         $isHtmlAllowed = $field->isHtmlAllowed();
     @endphp
 
-    <div class="w-full overflow-x-auto border border-gray-200 dark:border-white/5 rounded-lg">
-        <x-filament-tables::table>
-            <x-slot:header>
-                @foreach ($fields as $field)
-                    <x-filament-tables::header-cell class="!p-2">
-                        {{ $field->getLabel() }}
-                    </x-filament-tables::header-cell>
-                @endforeach
-            </x-slot:header>
-
-
-            @foreach ($value as $item)
-                <x-filament-tables::row>
-                    @foreach ($fields as $field)
-                        <x-filament-tables::cell class="p-2 align-top">
-                            @php
-                                $rawValue = $item[$field->name] ?? data_get($item, $field->name);
-                                $dispayValue = $field->display($rawValue);
-                            @endphp
-
-                            @if ($isHtmlAllowed)
-                                {!! $dispayValue !!}
-                            @else
-                                {{ $dispayValue }}
-                            @endif
-                        </x-filament-tables::cell>
+    <div class="w-full overflow-x-auto rounded-lg border border-gray-200 dark:border-white/5">
+        <table class="w-full table-auto divide-y divide-gray-200 text-start text-sm dark:divide-white/5">
+            <thead class="bg-gray-50 dark:bg-white/5">
+                <tr>
+                    @foreach ($tableFields as $tableField)
+                        <th class="p-2 text-start text-sm font-semibold text-gray-950 dark:text-white">
+                            {{ $tableField->getLabel() }}
+                        </th>
                     @endforeach
-                </x-filament-tables::row>
-            @endforeach
-        </x-filament-tables::table>
+                </tr>
+            </thead>
+
+            <tbody class="divide-y divide-gray-200 dark:divide-white/5">
+                @foreach ($value as $item)
+                    <tr>
+                        @foreach ($tableFields as $tableField)
+                            <td class="p-2 align-top">
+                                @php
+                                    $rawValue = $item[$tableField->name] ?? data_get($item, $tableField->name);
+                                    $dispayValue = $tableField->display($rawValue);
+                                @endphp
+
+                                @if ($isHtmlAllowed)
+                                    {!! $dispayValue !!}
+                                @else
+                                    {{ $dispayValue }}
+                                @endif
+                            </td>
+                        @endforeach
+                    </tr>
+                @endforeach
+            </tbody>
+        </table>
     </div>
 @endif

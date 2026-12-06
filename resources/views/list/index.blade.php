@@ -8,14 +8,11 @@
 
         @if ($this->hasActiveFilters())
             <div class="absolute top-1 right-4">
-                <x-filament::link :attributes="\Filament\Support\prepare_inherited_attributes(
-                    new \Illuminate\View\ComponentAttributeBag([
-                        'color' => 'danger',
-                        'tag' => 'button',
-                        'wire:click' => 'resetFiltersForm',
-                        'wire:loading.remove.delay.' . config('filament.livewire_loading_delay', 'default') => '',
-                    ]),
-                )">
+                <x-filament::link
+                    color="danger"
+                    tag="button"
+                    wire:click="resetFiltersForm"
+                >
                     {{ __('filament-tables::table.filters.actions.reset.label') }}
                 </x-filament::link>
             </div>
@@ -89,7 +86,7 @@
         @if ($activities->isNotEmpty())
             <x-filament::pagination
                 :page-options="$this->getTableRecordsPerPageSelectOptions()"
-                :paginator="$this->getActivities()"
+                :paginator="$activities"
                 class="px-3 py-3 sm:px-6"
             />
         @endif

@@ -3,7 +3,7 @@
         <x-filament::avatar
             :src="$_value"
             size="lg"
-            :class="$field->rounded === 'circle' ? 'rounded-full' : 'rounded-md'"
+            :circular="$field->rounded === 'circle'"
         />
     @endforeach
 </div>
