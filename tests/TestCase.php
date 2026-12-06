@@ -16,6 +16,7 @@ use Filament\Widgets\WidgetsServiceProvider;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 use Livewire\LivewireServiceProvider;
+use Malzariey\FilamentDaterangepickerFilter\FilamentDaterangepickerFilterServiceProvider;
 use Noxo\FilamentActivityLog\FilamentActivityLogServiceProvider;
 use Noxo\FilamentActivityLog\Tests\Fixtures\TestPanelProvider;
 use Orchestra\Testbench\TestCase as Orchestra;
@@ -41,6 +42,7 @@ abstract class TestCase extends Orchestra
             TablesServiceProvider::class,
             WidgetsServiceProvider::class,
             ActivitylogServiceProvider::class,
+            FilamentDaterangepickerFilterServiceProvider::class,
             FilamentActivityLogServiceProvider::class,
             TestPanelProvider::class,
         ];
