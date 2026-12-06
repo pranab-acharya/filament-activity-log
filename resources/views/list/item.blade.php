@@ -2,8 +2,8 @@
 
 <div
     @class([
-        'p-2 space-y-2 bg-white rounded-xl shadow group',
-        'dark:border-gray-600 dark:bg-gray-900',
+        'p-2 space-y-2 bg-white rounded-xl shadow-sm ring-1 ring-gray-950/5 group',
+        'dark:bg-gray-900 dark:ring-white/10',
     ])
     x-data="{
         isCollapsed: @json($this->isCollapsible ? $this->isCollapsed : false),

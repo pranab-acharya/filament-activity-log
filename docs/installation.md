@@ -12,7 +12,7 @@ ____
 This package works with spatie, make sure you have already installed [`spatie/laravel-activitylog`](https://github.com/spatie/laravel-activitylog)
 
 {: .highlight }
-Requires PHP 8.0 and Filament 3.0+
+Requires PHP 8.2+, Laravel 11.28+ and Filament 4.0+ (use the 2.x releases for Filament 3)
 
 ```bash
 composer require noxoua/filament-activity-log

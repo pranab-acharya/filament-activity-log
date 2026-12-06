@@ -6,6 +6,7 @@ use Carbon\Carbon;
 use Exception;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
+use Filament\Schemas\Components\Utilities\Get;
 use Illuminate\Database\Eloquent;
 use Illuminate\Support\Facades\Blade;
 use Malzariey\FilamentDaterangepickerFilter\Fields\DateRangePicker;
@@ -149,11 +150,11 @@ trait HasListFilters
                     ->map(fn ($activity) => [
                         'value' => "{$activity->causer_type}:{$activity->causer_id}",
                         'label' => Blade::render(
-                            '<x-filament::avatar
-                                src="' . filament()->getUserAvatarUrl($activity->causer) . '"
-                                size="sm"
-                                class="inline mr-2"
-                            /> ' . $activity->causer?->name
+                            '<x-filament::avatar :src="$src" size="sm" class="inline mr-2" /> {{ $name }}',
+                            [
+                                'src' => filament()->getUserAvatarUrl($activity->causer),
+                                'name' => $activity->causer?->name,
+                            ],
                         ),
                     ])
                     ->pluck('label', 'value');
@@ -184,7 +185,7 @@ trait HasListFilters
     {
         return TextInput::make('subject_id')
             ->label(__('filament-activity-log::activities.filters.subject_id'))
-            ->visible(fn (callable $get) => $get('subject_type'))
+            ->visible(fn (Get $get) => $get('subject_type'))
             ->numeric();
 
     }
@@ -193,9 +194,9 @@ trait HasListFilters
     {
         return Select::make('event')
             ->label(__('filament-activity-log::activities.filters.event'))
-            ->visible(fn (callable $get) => $get('subject_type'))
+            ->visible(fn (Get $get) => $get('subject_type'))
             ->native(false)
-            ->options(function (callable $get) {
+            ->options(function (Get $get) {
                 $events = Activity::query()
                     ->where('subject_type', $get('subject_type'))
                     ->groupBy('event')
